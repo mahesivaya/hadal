@@ -4,7 +4,7 @@
 # the production host too, and attach an SSL Labs report.
 #
 #   scripts/check-tls.sh [host] [https_port] [http_port]   (default localhost 8443 8000)
-#   scripts/check-tls.sh hadalspace.com 443 80              (production, on the server)
+#   scripts/check-tls.sh hadalmail.com 443 80              (production, on the server)
 #
 # Env: CHECK_DB=0 skips the Postgres checks (when the DB isn't in compose).
 set -uo pipefail

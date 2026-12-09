@@ -44,11 +44,11 @@ Scanner ignores:
   after signing (4.1.2). nginx to backend is plain HTTP on the private compose
   network: it never leaves the host and the backend port isn't published. Put
   it on TLS too if the two ever run on different machines.
-- **Production certificates: Let's Encrypt.** hadalspace.com and
-  www.hadalspace.com share one certificate (HTTP-01 webroot), renewed by the
+- **Production certificates: Let's Encrypt.** hadalmail.com and
+  www.hadalmail.com share one certificate (HTTP-01 webroot), renewed by the
   certbot service within 30 days of expiry; nginx reloads every 6 hours.
   Port 80 serves only `/.well-known/acme-challenge/` and the HTTPS redirect.
-  HSTS uses `includeSubDomains`, so every *.hadalspace.com host must serve
+  HSTS uses `includeSubDomains`, so every *.hadalmail.com host must serve
   HTTPS.
 - **HSTS is 5 minutes in local compose.** Browsers apply HSTS to every port of
   `localhost`, so a 2-year value would force HTTPS on unrelated local dev

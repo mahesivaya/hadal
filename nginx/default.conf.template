@@ -2,7 +2,7 @@
 # Only environment variables are substituted (defaults in nginx/Dockerfile);
 # nginx's own $variables are left alone.
 #
-#   SERVER_NAME                  production: hadalspace.com www.hadalspace.com
+#   SERVER_NAME                  production: hadalmail.com www.hadalmail.com
 #                                local: "_" (any host)
 #   SSL_CERTIFICATE / SSL_CERTIFICATE_KEY
 #                                production: Let's Encrypt (docker-compose.prod.yml)
