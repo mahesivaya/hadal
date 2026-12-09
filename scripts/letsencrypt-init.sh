@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Issues the first Let's Encrypt certificate for hadalspace.com and
-# www.hadalspace.com on a production server, then starts the stack with it.
+# Issues the first Let's Encrypt certificate for hadalmail.com and
+# www.hadalmail.com on a production server, then starts the stack with it.
 # The certbot service in docker-compose.prod.yml renews it from then on.
 #
 #   scripts/letsencrypt-init.sh <contact-email> [--staging]
@@ -26,7 +26,7 @@ if [[ -n "$STAGING" && "$STAGING" != "--staging" ]]; then
 fi
 
 cd "$(dirname "$0")/.."
-DOMAIN="${DOMAIN:-hadalspace.com}"
+DOMAIN="${DOMAIN:-hadalmail.com}"
 CERT_NAME="${CERT_NAME:-$DOMAIN}"
 compose() { docker compose -f docker-compose.yml -f docker-compose.prod.yml "$@"; }
 in_certbot() { compose run --rm --no-deps --entrypoint sh "$@" certbot -c "$CMD"; }

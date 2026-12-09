@@ -1,9 +1,9 @@
-# Production overlay for hadalspace.com, with Let's Encrypt certificates.
+# Production overlay for hadalmail.com, with Let's Encrypt certificates.
 #
 #   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 #
 # First time on a server: scripts/letsencrypt-init.sh issues the certificate
-# (DNS for hadalspace.com and www.hadalspace.com must point at the server and
+# (DNS for hadalmail.com and www.hadalmail.com must point at the server and
 # ports 80/443 must be open). After that the certbot service renews it and
 # nginx reloads every 6 hours to pick the renewal up.
 #
@@ -17,16 +17,16 @@ services:
 
   backend:
     environment:
-      OAUTH_REDIRECT_URI: https://${DOMAIN:-hadalspace.com}/api/auth/callback
+      OAUTH_REDIRECT_URI: https://${DOMAIN:-hadalmail.com}/api/auth/callback
 
   nginx:
     ports: !override
       - "80:80"
       - "443:443"
     environment:
-      SERVER_NAME: ${DOMAIN:-hadalspace.com} www.${DOMAIN:-hadalspace.com}
-      SSL_CERTIFICATE: /etc/letsencrypt/live/${CERT_NAME:-hadalspace.com}/fullchain.pem
-      SSL_CERTIFICATE_KEY: /etc/letsencrypt/live/${CERT_NAME:-hadalspace.com}/privkey.pem
+      SERVER_NAME: ${DOMAIN:-hadalmail.com} www.${DOMAIN:-hadalmail.com}
+      SSL_CERTIFICATE: /etc/letsencrypt/live/${CERT_NAME:-hadalmail.com}/fullchain.pem
+      SSL_CERTIFICATE_KEY: /etc/letsencrypt/live/${CERT_NAME:-hadalmail.com}/privkey.pem
       HTTPS_REDIRECT_PORT_SUFFIX: ""
       HSTS_MAX_AGE: ${HSTS_MAX_AGE:-63072000}
       CERT_RELOAD_HOURS: "6"

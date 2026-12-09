@@ -47,22 +47,22 @@ Session cookies are `Secure` and `__Host-` prefixed. For Vite dev on
 `http://localhost:5173` browsers still accept them, because localhost counts
 as a secure context. Everywhere else you need HTTPS.
 
-## Production (hadalspace.com, Let's Encrypt)
+## Production (hadalmail.com, Let's Encrypt)
 
-`docker-compose.prod.yml` serves `https://hadalspace.com` (and `www.`) on ports
+`docker-compose.prod.yml` serves `https://hadalmail.com` (and `www.`) on ports
 80/443 with a Let's Encrypt certificate, renewed by a `certbot` service; nginx
 reloads every 6 hours to pick renewals up. Postgres isn't published.
 
 ```sh
-# On the server, with DNS for hadalspace.com and www.hadalspace.com pointing at it
+# On the server, with DNS for hadalmail.com and www.hadalmail.com pointing at it
 cp production.env.example .env     # fill in; production secrets come from a secrets manager
 scripts/dev-certs.sh                # Postgres TLS (private CA for backend -> db)
 scripts/letsencrypt-init.sh you@example.com --staging   # dry run against LE staging
 scripts/letsencrypt-init.sh you@example.com             # real certificate, starts the stack
-scripts/check-tls.sh hadalspace.com 443 80
+scripts/check-tls.sh hadalmail.com 443 80
 ```
 
-Register `https://hadalspace.com/api/auth/callback` as a redirect URI on the
+Register `https://hadalmail.com/api/auth/callback` as a redirect URI on the
 Google OAuth client. Then run an [SSL Labs](https://www.ssllabs.com/ssltest/)
 test for the CASA 4.1.1 evidence.
 
